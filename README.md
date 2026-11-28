@@ -6,12 +6,12 @@ file listed beside their branch.
 
 | Branch | File |
 | --- | --- |
-| `dung` | `_includes/member-01.html` |
-| `duy` | `_includes/member-02.html` |
-| `minh` | `_includes/member-03.html` |
-| `cuong` | `_includes/member-04.html` |
-| `nguyen` | `_includes/member-05.html` |
-| `phuc` | `_includes/member-06.html` |
+| `dung` | `_includes/dung.html` |
+| `duy` | `_includes/duy.html` |
+| `minh` | `_includes/minh.html` |
+| `cuong` | `_includes/cuong.html` |
+| `nguyen` | `_includes/nguyen.html` |
+| `phuc` | `_includes/phuc.html` |
 
 ## Make your three commits
 
@@ -22,10 +22,10 @@ Clone the repository and switch to your branch:
     cd CT-Image-board
     git switch dung
 
-1. Open `_includes/member-01.html` in a text editor. Replace “Member 01” inside
+1. Open `_includes/dung.html` in a text editor. Replace “Member 01” inside
    the heading with your display name. Save, then run:
 
-       git add _includes/member-01.html
+       git add _includes/dung.html
        git commit -m "Add my display name"
 
 2. Write your post inside the paragraph. For an image post, put your picture in
@@ -33,13 +33,13 @@ Clone the repository and switch to your branch:
    with the example image tag, remove its comment markers, match the filename
    (including its extension), and describe the picture in the alt attribute. Save:
 
-       git add _includes/member-01.html assets/images/
+       git add _includes/dung.html assets/images/
        git commit -m "Add my board post"
 
 3. Write a caption inside `<figcaption>` explaining why you chose the image or
    text. Save, commit and push:
 
-       git add _includes/member-01.html
+       git add _includes/dung.html
        git commit -m "Caption my board post"
        git push -u origin dung
 
