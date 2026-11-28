@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #172532;
+  background: #eff2f3;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+main { max-width: 75rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+h1 { font: bold clamp(2.5rem, 6vw, 5rem)/1 Georgia, serif; letter-spacing: -.05em; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+}
+article { background: white; padding: 1.5rem; border-top: .3rem solid #28625b; }
+h2 { margin: 0 0 1rem; }
+figure { margin: 0; }
+figure img { display: block; max-width: 100%; height: auto; }
+figcaption { margin-top: 1rem; color: #465863; }
