@@ -1,17 +1,168 @@
-<article>
-  <h2>Dung</h2>
+<style>
+  /* Every rule is scoped to .dung-card so teammates' cards are not affected. */
+  .dung-card {
+    --dung-ink: #1b1640;
+    --dung-accent: #7c5cff;
+    --dung-accent-2: #ff5c8a;
+    --dung-soft: #f4f1ff;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-top: 0;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 .75rem 2rem rgba(27, 22, 64, .12);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .dung-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1.25rem 2.5rem rgba(27, 22, 64, .2);
+  }
+  .dung-card .dung-banner {
+    height: 6.5rem;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .35) 0 .15rem, transparent .2rem),
+      radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .3) 0 .1rem, transparent .15rem),
+      radial-gradient(circle at 20% 35%, rgba(255, 255, 255, .3) 0 .12rem, transparent .17rem),
+      linear-gradient(135deg, #1b1640 0%, #4b2fb8 55%, #ff5c8a 100%);
+  }
+  .dung-card figure {
+    margin: 0;
+    padding: 0 1.5rem 1.5rem;
+    text-align: center;
+  }
+  .dung-card figure img.dung-avatar {
+    width: 8rem;
+    height: 8rem;
+    margin: -4rem auto 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border: .3rem solid #fff;
+    box-shadow: 0 0 0 .2rem var(--dung-accent), 0 .5rem 1.25rem rgba(27, 22, 64, .25);
+  }
+  .dung-card h2 {
+    margin: .85rem 0 .1rem;
+    color: var(--dung-ink);
+    font: bold 1.75rem/1.1 Georgia, serif;
+    letter-spacing: -.02em;
+  }
+  .dung-card .dung-role {
+    color: var(--dung-accent);
+    font: 600 1rem/1 system-ui, sans-serif;
+    letter-spacing: .02em;
+    vertical-align: middle;
+  }
+  .dung-card .dung-fullname {
+    margin: 0;
+    color: #5b5680;
+    font-size: .95rem;
+  }
+  .dung-card .dung-badge {
+    display: inline-block;
+    margin-top: .6rem;
+    padding: .2rem .75rem;
+    border-radius: 999px;
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    background: linear-gradient(90deg, var(--dung-accent), var(--dung-accent-2));
+  }
+  .dung-card .dung-info {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .dung-card .dung-info li {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    padding: .6rem .75rem;
+    border-radius: .75rem;
+  }
+  .dung-card .dung-info li:nth-child(odd) { background: var(--dung-soft); }
+  .dung-card .dung-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .6rem;
+    background: #fff;
+    box-shadow: 0 .1rem .35rem rgba(27, 22, 64, .12);
+    font-size: 1rem;
+  }
+  .dung-card .dung-label {
+    display: block;
+    color: #7a7698;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .dung-card .dung-value { color: var(--dung-ink); font-weight: 600; }
+  .dung-card .dung-hobbies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    justify-content: center;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dung-card .dung-hobbies li {
+    padding: .35rem .8rem;
+    border: 1px solid #ddd6ff;
+    border-radius: 999px;
+    color: #4b2fb8;
+    background: #fbfaff;
+    font-size: .88rem;
+    font-weight: 600;
+  }
+  .dung-card figcaption {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #ddd6ff;
+    color: #5b5680;
+    font-style: italic;
+  }
+</style>
+
+<article class="dung-card">
+  <div class="dung-banner" aria-hidden="true"></div>
   <figure>
-    <!-- For an image post, replace the paragraph below with the img line
-         and remove its comment markers after adding the image file. -->
-    <!-- <img src="assets/images/member-01.jpg" alt="Describe your image"> -->
-    <ul>
-      <li><strong>Full name:</strong> Nguyễn Phạm Trung Dũng</li>
-      <li><strong>Date of birth:</strong> 30 October 2007</li>
-      <li><strong>Zodiac sign:</strong> Scorpio</li>
-      <li><strong>University:</strong> University of Science</li>
-      <li><strong>Major:</strong> Information Technology</li>
-      <li><strong>Hobbies:</strong> playing video games, listening to music, playing sports</li>
+    <img class="dung-avatar" src="assets/images/dung.jpg"
+         alt="Nguyễn Phạm Trung Dũng smiling, wearing glasses and a school uniform">
+    <h2>BinT <span class="dung-role">(Leader)</span></h2>
+    <p class="dung-fullname">Nguyễn Phạm Trung Dũng</p>
+    <span class="dung-badge">♏ Scorpio</span>
+
+    <ul class="dung-info">
+      <li>
+        <span class="dung-icon" aria-hidden="true">🎂</span>
+        <span><span class="dung-label">Date of birth</span>
+          <span class="dung-value">30 October 2007</span></span>
+      </li>
+      <li>
+        <span class="dung-icon" aria-hidden="true">🏫</span>
+        <span><span class="dung-label">University</span>
+          <span class="dung-value">University of Science</span></span>
+      </li>
+      <li>
+        <span class="dung-icon" aria-hidden="true">💻</span>
+        <span><span class="dung-label">Major</span>
+          <span class="dung-value">Information Technology</span></span>
+      </li>
     </ul>
+
+    <ul class="dung-hobbies" aria-label="Hobbies">
+      <li>🎮 Gaming</li>
+      <li>🎧 Music</li>
+      <li>⚽ Sports</li>
+    </ul>
+
     <figcaption>A short introduction so my teammates can get to know me.</figcaption>
   </figure>
 </article>
