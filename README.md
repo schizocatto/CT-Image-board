@@ -2,16 +2,25 @@
 
 Six members share one page. GitHub Pages uses Jekyll to insert the six files in
 `_includes/` into `index.html` when it publishes `main`. Each member owns the
-file matching their branch, from `member-01` to `member-06`.
+file listed beside their branch.
+
+| Branch | File |
+| --- | --- |
+| `dung` | `_includes/member-01.html` |
+| `duy` | `_includes/member-02.html` |
+| `minh` | `_includes/member-03.html` |
+| `cuong` | `_includes/member-04.html` |
+| `nguyen` | `_includes/member-05.html` |
+| `phuc` | `_includes/member-06.html` |
 
 ## Make your three commits
 
-The example uses member 01. Substitute your assigned two-digit number throughout.
+The example uses the `dung` branch. Use your own branch and file from the table above.
 Clone the repository and switch to your branch:
 
     git clone https://github.com/schizocatto/CT-Image-board.git
     cd CT-Image-board
-    git switch member-01
+    git switch dung
 
 1. Open `_includes/member-01.html` in a text editor. Replace “Member 01” inside
    the heading with your display name. Save, then run:
@@ -32,7 +41,7 @@ Clone the repository and switch to your branch:
 
        git add _includes/member-01.html
        git commit -m "Caption my board post"
-       git push -u origin member-01
+       git push -u origin dung
 
 Open a pull request on GitHub from your branch into `main`. Check that its
 Commits tab shows at least three of your own commits. Choose **Create a merge
