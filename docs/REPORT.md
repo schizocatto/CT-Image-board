@@ -40,5 +40,56 @@ Bảng ghi các thay đổi đã xác minh trong lịch sử GitHub. Công việ
 ### 3. Cộng tác qua pull request
 
 - **Công việc** — Các thành viên tạo pull request từ nhánh riêng vào `main` bằng tài khoản GitHub của mình. Các lần gộp dùng merge commit để giữ lại commit đóng góp.
-- **Minh chứng** — [Các pull request đã gộp](https://github.com/schizocatto/CT-Image-board/pulls?q=is%3Apr+is%3Amerged) và [lịch sử main](https://github.com/schizocatto/CT-Image-board/commits/main/).
+- **Minh chứng** — [Các pull request đã gộp](https://github.com/schizocatto/CT-Image-board/pulls?q=is%3Apr+is%3Amerged), [ảnh chụp danh sách PR](images/github-merged-prs.jpg) và [lịch sử main](https://github.com/schizocatto/CT-Image-board/commits/main/).
 - **Kết quả** — Bảy pull request đầu tiên đã được gộp. GitHub ghi nhận một bình luận thông thường ở [PR #6](https://github.com/schizocatto/CT-Image-board/pull/6#issuecomment-7256880274). Nhóm vẫn cần ít nhất ba PR có nhận xét cụ thể của thành viên khác trước khi gộp. Khi hoàn tất, bổ sung liên kết trực tiếp đến từng lượt review tại mục này.
+
+### 4. Giải quyết merge conflict
+
+- **Công việc** — Nhật Minh và Trung Dũng phụ trách. Hai bạn ghi cùng một mã commit gốc rồi tạo hai nhánh `feature/update-title-a` và `feature/update-title-b` từ mốc đó. Mỗi người sửa dòng `<h1>` trong `index.html` theo một cách khác. Gộp PR A vào `main` sau khi được duyệt. Trên nhánh B, lấy `origin/main` mới và chạy merge để Git báo xung đột. Thống nhất tiêu đề cuối, lưu tệp đã sửa, commit phần giải quyết, đẩy B lên và hoàn tất PR B sau khi được duyệt.
+- **Minh chứng cần ghi** — Mã commit chung, link hai PR, đầu ra hoặc ảnh thông báo `CONFLICT` ở `index.html`, commit giải quyết và tiêu đề xuất hiện sau lần gộp thứ hai.
+- **Kết quả** — Đã phân công. Chờ Nhật Minh và Trung Dũng thực hiện và bổ sung lịch sử hoặc ảnh chụp dưới `docs/images/`.
+
+### 5. Hoàn tác bằng git revert
+
+- **Công việc** — Nhật Minh và Trung Dũng chọn một người tạo commit đổi đường dẫn menu Thành viên thành `thanh-vien-sai.html` trên nhánh thực hành. Người kia xác nhận đường dẫn lỗi, tìm đúng mã commit và chạy `git revert <mã-commit>` bằng tài khoản và danh tính Git của mình. Đẩy cả hai commit trên cùng nhánh rồi kiểm tra menu dẫn lại đến `thanh-vien.html`.
+- **Minh chứng cần ghi** — Link commit làm sai đường dẫn, link commit do `git revert` tạo và kết quả thử menu sau khi hoàn tác. Nhánh thực hành cho phép lưu cả hai commit trong lịch sử GitHub.
+- **Kết quả** — Đã phân công. Chờ hai người thực hiện và ghi kết quả kiểm tra sau khi khôi phục.
+
+### 6. Chuẩn bị bản phát hành và triển khai website
+
+- **Công việc** — Bản cập nhật gồm `index.html`, `gioi-thieu.html`, `thanh-vien.html`, `quy-trinh.html` và `kiem-thu.html`. Tất cả dùng menu từ `_layouts/default.html`. Trang chủ giữ sáu ô bài đăng. [Nhật ký thay đổi](../CHANGELOG.md) ghi nội dung dự kiến của `v1.0.0`.
+- **Minh chứng** — [Mã nguồn bản cập nhật](https://github.com/schizocatto/CT-Image-board/tree/feature/complete-project), [lần triển khai của bản bảng ảnh](https://github.com/schizocatto/CT-Image-board/actions/runs/46280006257) và [ảnh chụp Pages trước khi cập nhật](images/pages-before-update.jpg).
+- **Kết quả** — Bản xem thử cục bộ trả HTTP 200 cho cả năm trang. Chrome kiểm tra 20 lượt chuyển giữa các trang từ menu, mục đang xem, thao tác Tab, sáu ô, năm ảnh và bố cục ở độ rộng 1.365 px và 375 px. Xem [bảng bài đăng](images/01-bang-anh-local.png), [quy trình Git](images/02-quy-trinh-local.png) và [kiểm thử trên màn hình hẹp](images/03-kiem-thu-mobile-local.png).
+- **Kiểm tra bản phát hành** — Sau khi gộp bản cập nhật, mở từng trang trên [GitHub Pages](https://schizocatto.github.io/CT-Image-board/) để xác nhận menu và ảnh. Khi bản nộp hoàn tất, bỏ chữ “dự kiến” trong CHANGELOG, commit trên nhánh làm việc rồi gộp. Tạo tag `v1.0.0` ở commit phát hành trên `main`, đẩy tag và bổ sung link đến tag và lượt triển khai.
+
+### 7. Viết báo cáo dự án
+
+- **Công việc** — Báo cáo nằm ở `docs/REPORT.md`, có đường dẫn từ [README](../README.md). Mỗi thành viên tự bổ sung mục dưới đây bằng các việc đã làm, kết quả quan sát và link commit, PR hoặc ảnh minh chứng tương ứng.
+- **Minh chứng** — [Lịch sử báo cáo](https://github.com/schizocatto/CT-Image-board/commits/feature/complete-project/docs/REPORT.md). Ảnh kiểm tra được lưu cùng báo cáo trong `docs/images/`.
+- **Kết quả** — Báo cáo tổng hợp công việc đã có theo bảy nhiệm vụ. Mục tự ghi của từng thành viên giữ riêng với bảng tổng hợp từ lịch sử GitHub.
+
+## Ghi nhận của từng thành viên
+
+### Duy · `giaosuyud`
+
+Duy phụ trách ô số 02, chọn ảnh Portgas D. Ace và chốt nội dung mô tả cùng chú thích. Ba commit trong [PR #3](https://github.com/schizocatto/CT-Image-board/pull/3/commits) lần lượt thêm tên, ảnh và chú thích. Duy có thể bổ sung ở đây kết quả tự kiểm tra của mình.
+
+### Trung Dũng · `BinT3010`
+
+Chờ Trung Dũng bổ sung phần tự ghi và minh chứng nhiệm vụ 4–5.
+
+### Nhật Minh · `schizocatto`
+
+Chờ Nhật Minh bổ sung phần tự ghi và minh chứng nhiệm vụ 4–5.
+
+### Mạnh Cường · `nguyenmanhcuong748745-beep`
+
+Chờ Mạnh Cường bổ sung phần tự ghi và minh chứng.
+
+### Nguyên · `Nguyen090607`
+
+Chờ Nguyên bổ sung phần tự ghi và minh chứng.
+
+### Phúc · `PhucPhan-npi`
+
+Chờ Phúc bổ sung phần tự ghi và minh chứng.

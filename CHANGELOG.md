@@ -1,6 +1,6 @@
 # Nhật ký thay đổi
 
-## Chưa phát hành
+## v1.0.0 (dự kiến)
 
 - Mở rộng bảng ảnh thành website năm trang có điều hướng dùng chung. Trang chủ giữ sáu bài đăng của nhóm.
 - Bổ sung các trang Giới thiệu, Thành viên, Quy trình Git và Kiểm thử.
