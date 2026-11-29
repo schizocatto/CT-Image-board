@@ -112,14 +112,141 @@
     padding: 0;
     list-style: none;
   }
-  .dung-card .dung-hobbies li {
+  .dung-card .dung-hobby {
     padding: .35rem .8rem;
     border: 1px solid #ddd6ff;
     border-radius: 999px;
     color: #4b2fb8;
     background: #fbfaff;
-    font-size: .88rem;
+    font: 600 .88rem/1.2 system-ui, sans-serif;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .dung-card .dung-hobby:hover { border-color: var(--dung-accent); }
+  .dung-card .dung-hobby:focus-visible {
+    outline: 2px solid var(--dung-accent);
+    outline-offset: 2px;
+  }
+  .dung-card .dung-hobby[aria-expanded="true"] {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(90deg, var(--dung-accent), var(--dung-accent-2));
+  }
+  .dung-card .dung-panel {
+    margin-top: .85rem;
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    background: var(--dung-soft);
+    text-align: left;
+    animation: dung-pop .2s ease;
+  }
+  .dung-card .dung-panel[hidden] { display: none; }
+  .dung-card .dung-panel-title {
+    margin: 0 0 .35rem;
+    color: #7a7698;
+    font-size: .72rem;
     font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .dung-card .dung-panel ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--dung-ink);
+  }
+  .dung-card .dung-panel li { padding: .15rem 0; }
+  .dung-card .dung-songs { padding-left: 0; list-style: none; }
+  .dung-card .dung-song {
+    width: 100%;
+    padding: .4rem .6rem;
+    border: 0;
+    border-radius: .5rem;
+    color: var(--dung-ink);
+    background: transparent;
+    font: 600 .95rem/1.3 system-ui, sans-serif;
+    text-align: left;
+    cursor: pointer;
+  }
+  .dung-card .dung-song:hover { background: #fff; }
+  .dung-card .dung-song:focus-visible { outline: 2px solid var(--dung-accent); }
+  .dung-card .dung-song[aria-pressed="true"] { color: #fff; background: var(--dung-accent); }
+  /* Audio-only music bar. The YouTube player still runs (it streams the
+     sound) but is made invisible, so only the custom controls show.
+     Note: YouTube's embed terms ask for a visible player; this hides it. */
+  .dung-card .dung-player {
+    position: relative;
+    margin-top: .75rem;
+    padding: .75rem;
+    border-radius: .9rem;
+    background: linear-gradient(135deg, #1b1640, #4b2fb8);
+    color: #fff;
+  }
+  .dung-card .dung-player[hidden] { display: none; }
+  .dung-card .dung-player-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(0 0 calc(100% - 1px) calc(100% - 1px));
+  }
+  .dung-card .dung-player-video iframe { display: block; width: 200px; height: 200px; border: 0; }
+  .dung-card .dung-player-bar {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+  }
+  .dung-card .dung-play {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    color: #1b1640;
+    background: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .dung-card .dung-play:focus-visible { outline: 2px solid var(--dung-accent-2); outline-offset: 2px; }
+  .dung-card .dung-player-info { flex: 1; min-width: 0; }
+  .dung-card .dung-now {
+    display: block;
+    overflow: hidden;
+    font-weight: 600;
+    font-size: .9rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .dung-card .dung-progress {
+    position: relative;
+    height: .35rem;
+    margin-top: .35rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .25);
+    cursor: pointer;
+  }
+  .dung-card .dung-progress span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #fff, var(--dung-accent-2));
+  }
+  .dung-card .dung-time {
+    display: block;
+    margin-top: .25rem;
+    color: rgba(255, 255, 255, .7);
+    font-size: .72rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @keyframes dung-pop {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
   }
   .dung-card figcaption {
     margin-top: 1.25rem;
@@ -157,12 +284,179 @@
       </li>
     </ul>
 
+    <!-- Click a hobby to show its list. Edit the <li> items in each panel below. -->
     <ul class="dung-hobbies" aria-label="Hobbies">
-      <li>🎮 Gaming</li>
-      <li>🎧 Music</li>
-      <li>⚽ Sports</li>
+      <li><button type="button" class="dung-hobby" aria-expanded="false"
+                  aria-controls="dung-panel-games">🎮 Gaming</button></li>
+      <li><button type="button" class="dung-hobby" aria-expanded="false"
+                  aria-controls="dung-panel-music">🎧 Music</button></li>
+      <li><button type="button" class="dung-hobby" aria-expanded="false"
+                  aria-controls="dung-panel-sports">⚽ Sports</button></li>
     </ul>
+
+    <div class="dung-panel" id="dung-panel-games" hidden>
+      <p class="dung-panel-title">Games I play</p>
+      <ul>
+        <li>Liên Quân Mobile</li>
+        <li>TFT</li>
+        <li>Valorant</li>
+      </ul>
+    </div>
+    <div class="dung-panel" id="dung-panel-music" hidden>
+      <p class="dung-panel-title">Music I listen to · tap a song to play</p>
+      <!-- data-youtube = the video ID from the official YouTube link
+           (the part after "watch?v="). data-start = second to start from. -->
+      <ul class="dung-songs">
+        <li><button type="button" class="dung-song" data-youtube="-Ww_TxYfeLA" data-start="114">▶ Về đi em</button></li>
+        <li><button type="button" class="dung-song" data-youtube="nhX9bedKb6g" data-start="48">▶ Cho con</button></li>
+        <li><button type="button" class="dung-song" data-youtube="vpRi8S6uXAg" data-start="20">▶ Có hẹn với thanh xuân</button></li>
+      </ul>
+      <div class="dung-player" hidden>
+        <div class="dung-player-video"><div id="dung-yt"></div></div>
+        <div class="dung-player-bar">
+          <button type="button" class="dung-play" aria-label="Pause">⏸</button>
+          <div class="dung-player-info">
+            <span class="dung-now"></span>
+            <div class="dung-progress" title="Click to jump"><span></span></div>
+            <span class="dung-time">0:00 / 0:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dung-panel" id="dung-panel-sports" hidden>
+      <p class="dung-panel-title">Sports I play</p>
+      <ul>
+        <li>Bóng rổ</li>
+        <li>Cầu lông</li>
+        <li>Võ cổ truyền</li>
+      </ul>
+    </div>
 
     <figcaption>A short introduction so my teammates can get to know me.</figcaption>
   </figure>
 </article>
+
+<script>
+  // Only touches elements inside .dung-card, so other members' cards are safe.
+  (function () {
+    var card = document.querySelector('.dung-card');
+    if (!card) return;
+    var buttons = card.querySelectorAll('.dung-hobby');
+    var songs = card.querySelectorAll('.dung-song');
+    var player = card.querySelector('.dung-player');
+    var playBtn = card.querySelector('.dung-play');
+    var nowEl = card.querySelector('.dung-now');
+    var timeEl = card.querySelector('.dung-time');
+    var progress = card.querySelector('.dung-progress');
+    var bar = progress.querySelector('span');
+    var yt = null;      // the YouTube player, created on the first song click
+    var timer = null;
+
+    // Songs play through YouTube's official embedded player (IFrame API), so
+    // the music is streamed by YouTube; no audio file is stored in this repo.
+    var apiReady = null;
+    function loadApi() {
+      if (apiReady) return apiReady;
+      apiReady = new Promise(function (resolve) {
+        if (window.YT && window.YT.Player) return resolve();
+        var previous = window.onYouTubeIframeAPIReady; // keep any teammate's handler
+        window.onYouTubeIframeAPIReady = function () {
+          if (previous) previous();
+          resolve();
+        };
+        var s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(s);
+      });
+      return apiReady;
+    }
+
+    function fmt(t) {
+      t = Math.max(0, Math.floor(t || 0));
+      return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+    }
+
+    function tick() {
+      if (!yt || !yt.getDuration) return;
+      var cur = yt.getCurrentTime(), dur = yt.getDuration();
+      bar.style.width = dur ? (cur / dur * 100) + '%' : '0';
+      timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+    }
+
+    function setPlaying(isPlaying) {
+      playBtn.textContent = isPlaying ? '⏸' : '▶';
+      playBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+    }
+
+    function stopMusic() {
+      if (yt && yt.stopVideo) yt.stopVideo();
+      clearInterval(timer);
+      player.hidden = true;
+      songs.forEach(function (s) { s.setAttribute('aria-pressed', 'false'); });
+    }
+
+    function play(id, start) {
+      var video = { videoId: id, startSeconds: start };
+      if (yt) { yt.loadVideoById(video); return; }
+      loadApi().then(function () {
+        yt = new YT.Player('dung-yt', {
+          width: 200,
+          height: 200,
+          host: 'https://www.youtube-nocookie.com',
+          videoId: id,
+          playerVars: { autoplay: 1, start: start, controls: 0, rel: 0, playsinline: 1 },
+          events: {
+            onReady: function (e) { e.target.playVideo(); },
+            onStateChange: function (e) { setPlaying(e.data === YT.PlayerState.PLAYING); }
+          }
+        });
+      });
+    }
+
+    songs.forEach(function (song) {
+      song.setAttribute('aria-pressed', 'false');
+      song.addEventListener('click', function () {
+        var wasPlaying = song.getAttribute('aria-pressed') === 'true';
+        stopMusic();
+        if (wasPlaying) return; // second click on the same song = stop
+        var id = song.getAttribute('data-youtube');
+        if (!id) return;
+        song.setAttribute('aria-pressed', 'true');
+        nowEl.textContent = song.textContent.replace('▶', '').trim();
+        bar.style.width = '0';
+        setPlaying(true);
+        player.hidden = false;
+        play(id, parseInt(song.getAttribute('data-start'), 10) || 0);
+        timer = setInterval(tick, 500);
+      });
+    });
+
+    playBtn.addEventListener('click', function () {
+      if (!yt || !yt.getPlayerState) return;
+      if (yt.getPlayerState() === YT.PlayerState.PLAYING) yt.pauseVideo();
+      else yt.playVideo();
+    });
+
+    progress.addEventListener('click', function (e) {
+      if (!yt || !yt.getDuration) return;
+      var r = progress.getBoundingClientRect();
+      yt.seekTo((e.clientX - r.left) / r.width * yt.getDuration(), true);
+    });
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        stopMusic(); // closing or switching panels also stops the song
+        var opening = btn.getAttribute('aria-expanded') !== 'true';
+        // Close every panel first, so only one is open at a time.
+        buttons.forEach(function (other) {
+          other.setAttribute('aria-expanded', 'false');
+          document.getElementById(other.getAttribute('aria-controls')).hidden = true;
+        });
+        if (opening) {
+          btn.setAttribute('aria-expanded', 'true');
+          document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+        }
+      });
+    });
+  })();
+</script>
