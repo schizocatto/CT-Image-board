@@ -1,9 +1,122 @@
-<article>
-  <h2>Member 05</h2>
+<style>
+  .nguyen-card {
+    --ng-blue: #2563eb;
+    --ng-green: #10b981;
+    --ng-ink: #0f2a3d;
+    --ng-soft: #ecfdf7;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-top: 0;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 .75rem 2rem rgba(15, 42, 61, .12);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .nguyen-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 42, 61, .2);
+  }
+  .nguyen-card .ng-top {
+    height: 6rem;
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 .6rem, transparent .6rem 1.2rem),
+      linear-gradient(120deg, var(--ng-blue), var(--ng-green));
+  }
+  .nguyen-card figure { margin: 0; padding: 0 1.5rem 1.5rem; text-align: center; }
+  .nguyen-card .ng-avatar {
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: -3.75rem auto 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dbeafe, #d1fae5);
+    border: .3rem solid #fff;
+    box-shadow: 0 .5rem 1.25rem rgba(15, 42, 61, .25);
+    cursor: pointer;
+    transition: transform .3s ease;
+  }
+  .nguyen-card .ng-avatar:hover { transform: rotate(-8deg) scale(1.05); }
+  .nguyen-card .ng-btn { transition: fill .2s ease; }
+  .nguyen-card .ng-avatar.ng-glow .ng-btn-a { fill: #facc15; }
+  .nguyen-card .ng-avatar.ng-glow .ng-btn-b { fill: #f472b6; }
+  .nguyen-card h2 {
+    margin: .9rem 0 .2rem;
+    color: var(--ng-ink);
+    font: bold 1.9rem/1.1 Georgia, serif;
+    letter-spacing: -.02em;
+  }
+  .nguyen-card .ng-tagline {
+    margin: 0;
+    background: linear-gradient(90deg, var(--ng-blue), var(--ng-green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .nguyen-card .ng-intro {
+    margin: 1rem 0 0;
+    padding: .85rem 1rem;
+    border-left: .25rem solid var(--ng-green);
+    border-radius: .5rem;
+    background: var(--ng-soft);
+    color: var(--ng-ink);
+    text-align: left;
+  }
+  .nguyen-card .ng-hobbies {
+    display: flex;
+    gap: .5rem;
+    justify-content: center;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nguyen-card .ng-hobby {
+    padding: .4rem .9rem;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    color: var(--ng-blue);
+    background: #f8fbff;
+    font: 600 .9rem/1.2 system-ui, sans-serif;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .nguyen-card .ng-hobby:hover { border-color: var(--ng-blue); }
+  .nguyen-card .ng-hobby:focus-visible { outline: 2px solid var(--ng-green); outline-offset: 2px; }
+  .nguyen-card .ng-hobby[aria-expanded="true"] {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(90deg, var(--ng-blue), var(--ng-green));
+  }
+  .nguyen-card .ng-panel {
+    margin-top: .8rem;
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    background: #eff6ff;
+    color: var(--ng-ink);
+    text-align: left;
+    animation: ng-pop .2s ease;
+  }
+  .nguyen-card .ng-panel[hidden] { display: none; }
+  .nguyen-card .ng-panel p { margin: 0; }
+  @keyframes ng-pop {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .nguyen-card figcaption {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #a7f3d0;
+    color: #47606f;
+    font-style: italic;
+  }
+</style>
+
+<article class="nguyen-card">
+  <div class="ng-top" aria-hidden="true"></div>
   <figure>
-    <!-- For an image post, replace the paragraph below with the img line
-         and remove its comment markers after adding the image file. -->
-    <!-- <img src="assets/images/member-05.jpg" alt="Describe your image"> -->
+    <h2>Nguyên</h2>
     <p>Write your post here.</p>
     <figcaption>Your caption goes here.</figcaption>
   </figure>
