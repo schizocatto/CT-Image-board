@@ -64,32 +64,6 @@ Bảng ghi các thay đổi đã xác minh trong lịch sử GitHub. Công việ
 
 ### 7. Viết báo cáo dự án
 
-- **Công việc** — Báo cáo nằm ở `docs/REPORT.md`, có đường dẫn từ [README](../README.md). Mỗi thành viên tự bổ sung mục dưới đây bằng các việc đã làm, kết quả quan sát và link commit, PR hoặc ảnh minh chứng tương ứng.
+- **Công việc** — Báo cáo nằm ở `docs/REPORT.md`, có đường dẫn từ [README](../README.md). Mỗi thành viên tự ghi công việc đã làm, kết quả quan sát và link commit, PR hoặc ảnh minh chứng tương ứng.
 - **Minh chứng** — [Các commit của PR #8](https://github.com/schizocatto/CT-Image-board/pull/8/commits) và [ảnh minh chứng](images/).
-- **Kết quả** — Báo cáo tổng hợp công việc theo bảy nhiệm vụ. Lịch sử nhánh bản nộp có ít nhất ba commit liên quan đến báo cáo và minh chứng. Mục tự ghi của từng thành viên giữ riêng với bảng tổng hợp từ lịch sử GitHub.
-
-## Ghi nhận của từng thành viên
-
-### Duy · `giaosuyud`
-
-Duy phụ trách ô số 02, chọn ảnh Portgas D. Ace và chốt nội dung mô tả cùng chú thích. Ba commit trong [PR #3](https://github.com/schizocatto/CT-Image-board/pull/3/commits) lần lượt thêm tên, ảnh và chú thích. Duy có thể bổ sung ở đây kết quả tự kiểm tra của mình.
-
-### Trung Dũng · `BinT3010`
-
-Chờ Trung Dũng bổ sung phần tự ghi và minh chứng nhiệm vụ 4–5.
-
-### Nhật Minh · `schizocatto`
-
-Chờ Nhật Minh bổ sung phần tự ghi và minh chứng nhiệm vụ 4–5.
-
-### Mạnh Cường · `nguyenmanhcuong748745-beep`
-
-Chờ Mạnh Cường bổ sung phần tự ghi và minh chứng.
-
-### Nguyên · `Nguyen090607`
-
-Chờ Nguyên bổ sung phần tự ghi và minh chứng.
-
-### Phúc · `PhucPhan-npi`
-
-Chờ Phúc bổ sung phần tự ghi và minh chứng.
+- **Kết quả** — Báo cáo tổng hợp công việc theo bảy nhiệm vụ. Lịch sử nhánh bản nộp có ít nhất ba commit liên quan đến báo cáo và minh chứng.
