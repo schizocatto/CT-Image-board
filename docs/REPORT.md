@@ -17,7 +17,7 @@ Bảng ghi các thay đổi đã xác minh trong lịch sử GitHub. Công việ
 | Thành viên | Nhiệm vụ | Đóng góp đã có | Minh chứng |
 | --- | --- | --- | --- |
 | Trung Dũng · `BinT3010` | 1–3, 4–5, 7 | Thêm nội dung giới thiệu, ảnh cá nhân và sở thích trên nhánh `dung`. Phối hợp với Nhật Minh cho nhiệm vụ 4–5. | [PR #2](https://github.com/schizocatto/CT-Image-board/pull/2), [3 commit](https://github.com/schizocatto/CT-Image-board/pull/2/commits) |
-| Duy · `giaosuyud` | 1–3, 6–7 | Thêm tên, ảnh Portgas D. Ace và chú thích trên nhánh `duy`. Chuẩn bị bản website năm trang và báo cáo. | [PR #3](https://github.com/schizocatto/CT-Image-board/pull/3), [3 commit](https://github.com/schizocatto/CT-Image-board/pull/3/commits), [nhánh chuẩn bị bản nộp](https://github.com/schizocatto/CT-Image-board/tree/feature/complete-project) |
+| Duy · `giaosuyud` | 1–3, 6–7 | Thêm tên, ảnh Portgas D. Ace và chú thích trên nhánh `duy`. Chuẩn bị bản website năm trang và báo cáo. | [PR #3](https://github.com/schizocatto/CT-Image-board/pull/3), [3 commit](https://github.com/schizocatto/CT-Image-board/pull/3/commits), [PR #8](https://github.com/schizocatto/CT-Image-board/pull/8) |
 | Nhật Minh · `schizocatto` | 1–3, 4–6, 7 | Khởi tạo bảng ảnh, thêm ảnh, chú thích và liên kết cá nhân trên nhánh `minh`. Phối hợp với Trung Dũng cho nhiệm vụ 4–5. | [PR #1](https://github.com/schizocatto/CT-Image-board/pull/1), [3 commit](https://github.com/schizocatto/CT-Image-board/pull/1/commits), [lịch sử main](https://github.com/schizocatto/CT-Image-board/commits/main/) |
 | Mạnh Cường · `nguyenmanhcuong748745-beep` | 1–3, 7 | Thêm tên, ảnh, nội dung bài và chú thích, sửa đuôi ảnh trên nhánh `cuong`. | [PR #4](https://github.com/schizocatto/CT-Image-board/pull/4), [4 commit](https://github.com/schizocatto/CT-Image-board/pull/4/commits) |
 | Nguyên · `Nguyen090607` | 1–3, 7 | Viết ô cá nhân, minh họa tay cầm và thêm tương tác cho các sở thích trên nhánh `nguyen`. | [PR #6](https://github.com/schizocatto/CT-Image-board/pull/6), [3 commit](https://github.com/schizocatto/CT-Image-board/pull/6/commits) |
@@ -41,7 +41,7 @@ Bảng ghi các thay đổi đã xác minh trong lịch sử GitHub. Công việ
 
 - **Công việc** — Các thành viên tạo pull request từ nhánh riêng vào `main` bằng tài khoản GitHub của mình. Các lần gộp dùng merge commit để giữ lại commit đóng góp.
 - **Minh chứng** — [Các pull request đã gộp](https://github.com/schizocatto/CT-Image-board/pulls?q=is%3Apr+is%3Amerged), [ảnh chụp danh sách PR](images/github-merged-prs.jpg) và [lịch sử main](https://github.com/schizocatto/CT-Image-board/commits/main/).
-- **Kết quả** — Bảy pull request đầu tiên đã được gộp. GitHub ghi nhận một bình luận thông thường ở [PR #6](https://github.com/schizocatto/CT-Image-board/pull/6#issuecomment-7256880274). Nhóm vẫn cần ít nhất ba PR có nhận xét cụ thể của thành viên khác trước khi gộp. Khi hoàn tất, bổ sung liên kết trực tiếp đến từng lượt review tại mục này.
+- **Kết quả** — Bảy pull request đầu tiên đã được gộp. GitHub ghi nhận một bình luận thông thường ở [PR #6](https://github.com/schizocatto/CT-Image-board/pull/6#issuecomment-7256880274). Nhóm vẫn cần ít nhất ba PR có nhận xét cụ thể của thành viên khác trước khi gộp. Có thể ghi nhận review ở [PR #8](https://github.com/schizocatto/CT-Image-board/pull/8) và hai PR của nhiệm vụ 4. Khi hoàn tất, bổ sung liên kết trực tiếp đến từng lượt review tại mục này.
 
 ### 4. Giải quyết merge conflict
 
@@ -58,15 +58,15 @@ Bảng ghi các thay đổi đã xác minh trong lịch sử GitHub. Công việ
 ### 6. Chuẩn bị bản phát hành và triển khai website
 
 - **Công việc** — Bản cập nhật gồm `index.html`, `gioi-thieu.html`, `thanh-vien.html`, `quy-trinh.html` và `kiem-thu.html`. Tất cả dùng menu từ `_layouts/default.html`. Trang chủ giữ sáu ô bài đăng. [Nhật ký thay đổi](../CHANGELOG.md) ghi nội dung dự kiến của `v1.0.0`.
-- **Minh chứng** — [Mã nguồn bản cập nhật](https://github.com/schizocatto/CT-Image-board/tree/feature/complete-project), [lần triển khai của bản bảng ảnh](https://github.com/schizocatto/CT-Image-board/actions/runs/46280006257) và [ảnh chụp Pages trước khi cập nhật](images/pages-before-update.jpg).
-- **Kết quả** — Bản xem thử cục bộ trả HTTP 200 cho cả năm trang. Chrome kiểm tra 20 lượt chuyển giữa các trang từ menu, mục đang xem, thao tác Tab, sáu ô, năm ảnh và bố cục ở độ rộng 1.365 px và 375 px. Xem [bảng bài đăng](images/01-bang-anh-local.png), [quy trình Git](images/02-quy-trinh-local.png) và [kiểm thử trên màn hình hẹp](images/03-kiem-thu-mobile-local.png).
+- **Minh chứng** — [Mã nguồn trong PR #8](https://github.com/schizocatto/CT-Image-board/pull/8/files), [lần triển khai của bản bảng ảnh](https://github.com/schizocatto/CT-Image-board/actions/runs/46280006257) và [ảnh chụp Pages trước khi cập nhật](images/pages-before-update.jpg).
+- **Kết quả** — Bản dựng cục bộ bằng Jekyll 3.10.0 trả HTTP 200 cho cả năm trang. Chrome kiểm tra 20 lượt chuyển giữa các trang từ menu, mục đang xem, thao tác Tab, sáu ô, năm ảnh và bố cục ở độ rộng 1365 px và 375 px. Xem [bảng bài đăng](images/01-bang-anh-local.png), [quy trình Git](images/02-quy-trinh-local.png) và [kiểm thử trên màn hình hẹp](images/03-kiem-thu-mobile-local.png).
 - **Kiểm tra bản phát hành** — Sau khi gộp bản cập nhật, mở từng trang trên [GitHub Pages](https://schizocatto.github.io/CT-Image-board/) để xác nhận menu và ảnh. Khi bản nộp hoàn tất, bỏ chữ “dự kiến” trong CHANGELOG, commit trên nhánh làm việc rồi gộp. Tạo tag `v1.0.0` ở commit phát hành trên `main`, đẩy tag và bổ sung link đến tag và lượt triển khai.
 
 ### 7. Viết báo cáo dự án
 
 - **Công việc** — Báo cáo nằm ở `docs/REPORT.md`, có đường dẫn từ [README](../README.md). Mỗi thành viên tự bổ sung mục dưới đây bằng các việc đã làm, kết quả quan sát và link commit, PR hoặc ảnh minh chứng tương ứng.
-- **Minh chứng** — [Lịch sử báo cáo](https://github.com/schizocatto/CT-Image-board/commits/feature/complete-project/docs/REPORT.md). Ảnh kiểm tra được lưu cùng báo cáo trong `docs/images/`.
-- **Kết quả** — Báo cáo tổng hợp công việc đã có theo bảy nhiệm vụ. Mục tự ghi của từng thành viên giữ riêng với bảng tổng hợp từ lịch sử GitHub.
+- **Minh chứng** — [Các commit của PR #8](https://github.com/schizocatto/CT-Image-board/pull/8/commits) và [ảnh minh chứng](images/).
+- **Kết quả** — Báo cáo tổng hợp công việc theo bảy nhiệm vụ. Lịch sử nhánh bản nộp có ít nhất ba commit liên quan đến báo cáo và minh chứng. Mục tự ghi của từng thành viên giữ riêng với bảng tổng hợp từ lịch sử GitHub.
 
 ## Ghi nhận của từng thành viên
 
