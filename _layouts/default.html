@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · Nhóm 4</title>
+  <link rel="stylesheet" href="assets/board.css{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-name" href="index.html">CT Image Board</a>
+      <nav aria-label="Điều hướng chính">
+        <ul class="site-nav">
+          <li><a href="index.html"{% if page.nav_key == 'home' %} aria-current="page"{% endif %}>Bảng bài đăng</a></li>
+          <li><a href="gioi-thieu.html"{% if page.nav_key == 'about' %} aria-current="page"{% endif %}>Giới thiệu</a></li>
+          <li><a href="thanh-vien.html"{% if page.nav_key == 'members' %} aria-current="page"{% endif %}>Thành viên</a></li>
+          <li><a href="quy-trinh.html"{% if page.nav_key == 'workflow' %} aria-current="page"{% endif %}>Quy trình Git</a></li>
+          <li><a href="kiem-thu.html"{% if page.nav_key == 'testing' %} aria-current="page"{% endif %}>Kiểm thử</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="noi-dung" tabindex="-1">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Nhóm 4 · Computational Thinking</span>
+      <a href="https://github.com/schizocatto/CT-Image-board">Mã nguồn trên GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

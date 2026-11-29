@@ -1,0 +1,39 @@
+---
+layout: default
+title: Kiểm thử
+nav_key: testing
+---
+<header class="page-intro">
+  <h1>Kiểm thử website</h1>
+  <p>Dùng danh sách này để kiểm tra một thay đổi trước khi gộp và xác nhận bản đã xuất bản. Kết quả từng lần kiểm tra được ghi riêng trong báo cáo.</p>
+</header>
+
+<div class="content-grid">
+  <section class="content-panel" aria-labelledby="dieu-huong">
+    <h2 id="dieu-huong">Điều hướng trên năm trang</h2>
+    <p>Mở trang chủ, Giới thiệu, Thành viên, Quy trình Git và Kiểm thử. Từ mỗi trang, dùng menu đi sang một trang khác và quay lại trang chủ.</p>
+    <p><strong>Đạt khi</strong> mỗi đường dẫn mở đúng nội dung, mục đang xem có dấu hiệu nhận biết và mọi trang truy cập được từ menu.</p>
+  </section>
+  <section class="content-panel" aria-labelledby="noi-dung-anh">
+    <h2 id="noi-dung-anh">Nội dung và ảnh</h2>
+    <p>Trên <a class="text-link" href="index.html">bảng ảnh</a>, kiểm tra đủ sáu ô, tiêu đề dễ nhận biết và chú thích tương ứng. Trên các trang còn lại, đọc lướt tiêu đề và thử các liên kết tài liệu.</p>
+    <p><strong>Đạt khi</strong> ảnh hiển thị, đường dẫn tương đối hoạt động trên GitHub Pages và ảnh có mô tả phù hợp.</p>
+  </section>
+  <section class="content-panel" aria-labelledby="man-hinh">
+    <h2 id="man-hinh">Điện thoại và bàn phím</h2>
+    <p>Thử cửa sổ hẹp khoảng 375 px rồi dùng phím <kbd>Tab</kbd> để đi qua menu và liên kết. Mở một trang nội dung có khối lệnh Git.</p>
+    <p><strong>Đạt khi</strong> ảnh và chữ vẫn đọc được, toàn trang không tràn ngang và vị trí bàn phím đang chọn hiện rõ.</p>
+  </section>
+  <section class="content-panel" aria-labelledby="sau-khi-gop">
+    <h2 id="sau-khi-gop">Sau khi gộp vào nhánh chính</h2>
+    <p>Mở <a class="text-link" href="https://schizocatto.github.io/CT-Image-board/">bản GitHub Pages của nhóm</a> và xác nhận thay đổi xuất hiện. Nếu còn thấy bản cũ, xem trạng thái triển khai trong tab <strong>Actions</strong> rồi thử lại sau khi tác vụ kết thúc.</p>
+    <p><strong>Đạt khi</strong> bản công khai truy cập được và hiển thị đúng nội dung đã duyệt.</p>
+  </section>
+</div>
+
+<section class="content-panel" aria-labelledby="chay-thu">
+  <h2 id="chay-thu">Chạy thử và lưu kết quả</h2>
+  <p>Nếu máy đã có Jekyll, chạy lệnh sau từ thư mục kho rồi mở <code>http://localhost:4000/CT-Image-board/</code>.</p>
+  <pre><code>jekyll serve --baseurl /CT-Image-board</code></pre>
+  <p>Khi ghi nhận một lần kiểm tra, lưu trang đã mở, thao tác thực hiện, kết quả quan sát và ảnh chụp nếu có. <a class="text-link" href="https://github.com/schizocatto/CT-Image-board/blob/main/docs/REPORT.md">Xem báo cáo của nhóm trên GitHub</a>.</p>
+</section>

@@ -1,0 +1,45 @@
+---
+layout: default
+title: Quy trình Git
+nav_key: workflow
+---
+<header class="page-intro">
+  <h1>Quy trình Git của nhóm</h1>
+  <p>Mỗi thay đổi bắt đầu trên một nhánh công việc. Pull request (PR) giúp thành viên khác xem trước các tệp đã sửa, đọc lịch sử commit và góp ý trước khi gộp vào <code>main</code>.</p>
+</header>
+
+<div class="content-grid">
+  <section class="content-panel" aria-labelledby="tao-nhanh">
+    <h2 id="tao-nhanh">1. Tạo nhánh công việc</h2>
+    <p>Trong bản sao của kho, lấy phiên bản mới nhất của <code>main</code> rồi tạo nhánh có tên mô tả phần việc.</p>
+    <pre><code>git switch main
+git pull --ff-only
+git switch -c feature/ten-cong-viec</code></pre>
+  </section>
+  <section class="content-panel" aria-labelledby="ghi-commit">
+    <h2 id="ghi-commit">2. Ghi từng thay đổi thành commit</h2>
+    <p>Mỗi commit nên có một mục đích rõ, chẳng hạn chỉnh tên, thêm ảnh hoặc viết chú thích. Xem lại diff và chọn đúng tệp trước khi commit.</p>
+    <pre><code>git status --short
+git diff
+git add _includes/duy.html
+git commit -m "Update Duy card caption"</code></pre>
+    <p>Ví dụ trên dùng tệp của Duy. Khi làm ô của mình, dùng đường dẫn tệp được phân công.</p>
+  </section>
+  <section class="content-panel" aria-labelledby="gui-pr">
+    <h2 id="gui-pr">3. Đẩy nhánh và mở pull request</h2>
+    <p>Đẩy nhánh công việc lên GitHub. Khi mở PR, chọn <code>main</code> ở ô <strong>base</strong> và nhánh công việc của bạn ở ô <strong>compare</strong>.</p>
+    <pre><code>git push -u origin feature/ten-cong-viec</code></pre>
+    <p>Viết ngắn gọn những gì đã thay đổi và cách kiểm tra để người duyệt có thể thử lại.</p>
+  </section>
+  <section class="content-panel" aria-labelledby="duyet-va-gop">
+    <h2 id="duyet-va-gop">4. Duyệt và gộp</h2>
+    <p>Người duyệt xem tab <strong>Files changed</strong>, thử điều hướng hoặc đọc lại nội dung liên quan rồi gửi nhận xét qua <strong>Review changes</strong>. Người tạo PR cập nhật nhánh nếu cần sửa.</p>
+    <p>Khi PR sẵn sàng, người phụ trách chọn <strong>Create a merge commit</strong> để giữ các commit thành phần trong lịch sử <code>main</code>.</p>
+  </section>
+</div>
+
+<section class="content-panel" aria-labelledby="xu-ly-loi">
+  <h2 id="xu-ly-loi">Khi có xung đột hoặc lỗi</h2>
+  <p>Khi Git báo xung đột, mở tệp được báo, thống nhất nội dung cần giữ rồi lưu phiên bản đã sửa. Nếu cần hoàn tác một commit đã chia sẻ, <code>git revert &lt;ma-commit&gt;</code> tạo commit mới làm ngược thay đổi. Trước khi gộp, chạy lại thao tác hoặc mở lại đường dẫn từng gặp lỗi.</p>
+  <p><a class="text-link" href="kiem-thu.html">Xem các bước kiểm tra website</a>.</p>
+</section>
