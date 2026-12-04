@@ -1,25 +1,21 @@
 ---
-layout: null
+layout: default
+title: Bảng bài đăng
+nav_key: home
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nhóm 4 - Computational thinking</title>
-  <link rel="stylesheet" href="assets/board.css?v={{ site.github.build_revision }}">
-</head>
-<body>
-  <main>
-    <h1>Nhóm 4 - Computational thinking</h1>
-    <div class="board">
-      {% include dung.html %}
-      {% include duy.html %}
-      {% include minh.html %}
-      {% include cuong.html %}
-      {% include nguyen.html %}
-      {% include phuc.html %}
-    </div>
-  </main>
-</body>
-</html>
+<header class="page-intro">
+  <h1>Nhóm 4 - Computational thinking</h1>
+  <p>Sáu thành viên cùng xây dựng một bảng bài đăng bằng HTML. Mỗi ô có nội dung riêng và được đưa vào trang chung qua GitHub.</p>
+</header>
+
+<section class="board-section" aria-labelledby="board-title">
+  <h2 id="board-title">Bài đăng của nhóm</h2>
+  <div class="board">
+    {% include dung.html %}
+    {% include duy.html %}
+    {% include minh.html %}
+    {% include cuong.html %}
+    {% include nguyen.html %}
+    {% include phuc.html %}
+  </div>
+</section>
